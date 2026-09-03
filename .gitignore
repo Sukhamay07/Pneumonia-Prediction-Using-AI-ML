@@ -19,12 +19,6 @@ env/
 checkpoints/
 saved_model/
 
-# Dataset
-Data/
-data/
-dataset/
-datasets/
-
 # Logs
 *.log
 
