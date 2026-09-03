@@ -51,31 +51,47 @@ The notebook imports Keras/TensorFlow components including `Conv2D`, `MaxPool2D`
 The project uses a CNN-based architecture containing layers such as:
 
 ```text
-Input Chest X-ray Image
-          ↓
-       Conv2D
-          ↓
+Input Image
+    │
+    ▼
+Conv2D (32 filters)
+    │
 Batch Normalization
-          ↓
-     Max Pooling
-          ↓
-       Conv2D
-          ↓
-      Dropout
-          ↓
+    │
+MaxPooling
+    │
+Conv2D (64 filters)
+    │
+Dropout
+    │
 Batch Normalization
-          ↓
-     Max Pooling
-          ↓
-   Additional CNN Layers
-          ↓
-        Flatten
-          ↓
-        Dense
-          ↓
-       Sigmoid
-          ↓
- Normal / Pneumonia
+    │
+MaxPooling
+    │
+Conv2D (96 filters)
+    │
+Batch Normalization
+    │
+MaxPooling
+    │
+Conv2D (128 filters)
+    │
+Dropout
+    │
+Batch Normalization
+    │
+MaxPooling
+    │
+Flatten
+    │
+Dense (16 neurons)
+    │
+Dropout
+    │
+Dense (1 neuron, Sigmoid)
+    │
+    ▼
+Normal / Pneumonia
 ```
 
 The model uses **Binary Cross-Entropy** as the loss function and **Accuracy** as a training metric.
@@ -114,19 +130,18 @@ The dataset contains separate directories for Normal and Pneumonia X-ray images:
 
 ```text
 Data/
-└── chest_xray/
-    └── chest_xray/
-        ├── train/
-        │   ├── NORMAL/
-        │   └── PNEUMONIA/
-        │
-        ├── test/
-        │   ├── NORMAL/
-        │   └── PNEUMONIA/
-        │
-        └── val/
-            ├── NORMAL/
-            └── PNEUMONIA/
+│
+├── train/
+│   ├── NORMAL/
+│   └── PNEUMONIA/
+│
+├── test/
+│   ├── NORMAL/
+│   └── PNEUMONIA/
+│
+└── val/
+    ├── NORMAL/
+    └── PNEUMONIA/
 ```
 
 The notebook accesses chest X-ray images from `NORMAL` and `PNEUMONIA` directories.
@@ -203,11 +218,18 @@ Place the chest X-ray dataset in the expected directory structure:
 
 ```text
 Data/
-└── chest_xray/
-    └── chest_xray/
-        ├── train/
-        ├── test/
-        └── val/
+│
+├── train/
+│   ├── NORMAL/
+│   └── PNEUMONIA/
+│
+├── test/
+│   ├── NORMAL/
+│   └── PNEUMONIA/
+│
+└── val/
+    ├── NORMAL/
+    └── PNEUMONIA/
 ```
 
 ### 4. Run the Notebook
