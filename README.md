@@ -209,7 +209,7 @@ cd pneumonia-detection
 ### 2. Install Dependencies
 
 ```bash
-pip install tensorflow keras numpy pandas matplotlib seaborn opencv-python scikit-learn
+pip install -r requirements.txt
 ```
 
 ### 3. Prepare the Dataset
